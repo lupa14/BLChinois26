@@ -64,6 +64,25 @@
 
     <link rel="stylesheet" type="text/css" href="style-mobile.css" />
 
+
+    <style>
+        #soundToggle {
+            position: fixed;
+            top: 12px;
+            right: 12px;
+            z-index: 10000;
+            padding: 9px 13px;
+            border: 0;
+            border-radius: 22px;
+            background: rgba(255,255,255,0.92);
+            color: #333;
+            font: 600 14px Arial, sans-serif;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+    </style>
+
 </head>
 
 <body style="margin: 0; background: #ddd;" align="center">
@@ -266,6 +285,57 @@
 
 
 
+
+
+    <button id="soundToggle" type="button" aria-pressed="false">🔊 Son activé</button>
+    <script>
+        (function () {
+            var button = document.getElementById('soundToggle');
+            var enabled = true;
+            try {
+                enabled = localStorage.getItem('blchinois-sound') !== 'off';
+            } catch (e) {}
+
+            function refreshButton() {
+                button.textContent = enabled ? '🔊 Son activé' : '🔇 Son désactivé';
+                button.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+            }
+
+            function applySound() {
+                if (window.cc && cc.audioEngine) {
+                    if (enabled) {
+                        cc.audioEngine.resumeAll();
+                    } else {
+                        cc.audioEngine.pauseAll();
+                    }
+                }
+                refreshButton();
+            }
+
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                enabled = !enabled;
+                try {
+                    localStorage.setItem('blchinois-sound', enabled ? 'on' : 'off');
+                } catch (e) {}
+                applySound();
+            });
+
+            refreshButton();
+            // Apply the saved preference once the Cocos audio engine is available.
+            var attempts = 0;
+            var waitForAudio = setInterval(function () {
+                attempts++;
+                if (window.cc && cc.audioEngine) {
+                    clearInterval(waitForAudio);
+                    applySound();
+                } else if (attempts > 100) {
+                    clearInterval(waitForAudio);
+                }
+            }, 100);
+        })();
+    </script>
 
 </body>
 
