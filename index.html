@@ -67,19 +67,24 @@
 
     <style>
         #soundToggle {
-            position: fixed;
-            top: 12px;
-            right: 12px;
-            z-index: 10000;
-            padding: 9px 13px;
-            border: 0;
-            border-radius: 22px;
-            background: rgba(255,255,255,0.92);
-            color: #333;
-            font: 600 14px Arial, sans-serif;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.22);
-            cursor: pointer;
-            touch-action: manipulation;
+             position: fixed;
+        top: 90px;
+        left: 12px;
+        z-index: 10000;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.92);
+        color: #333;
+        font: 22px Arial, sans-serif;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+        cursor: pointer;
+        touch-action: manipulation;
         }
     </style>
 
@@ -287,7 +292,7 @@
 
 
 
-    <button id="soundToggle" type="button" aria-pressed="false">🔊 Son activé</button>
+    <button id="soundToggle" type="button" aria-label="Désactiver le son" aria-pressed="false">🔊</button>
     <script>
         (function () {
             var button = document.getElementById('soundToggle');
